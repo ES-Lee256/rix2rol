@@ -1,14 +1,15 @@
 # RIX → ROL 转换器
 Converts SOFTSTAR RIX to AdLib ROL and INS, which is the matching instrument file for ROL.
 
-请先从本仓库的 **Releases** 页面下载发行版。发行版包含两个 Windows 程序：
+请先从本仓库的 **Releases** 页面下载发行版。发行版包含两个 Windows 程序和一个 DOS 程序：
 
 - **`rix2rol_windowed.exe`**：图形界面版本，适合直接选择文件并转换。
 - **`rix2rol.exe`**：命令行版本，适合批量处理或在终端中使用。
+- **`rixrol.exe`**： DOS 命令行版本，亦适合批量处理或在终端中使用。可在 DOS 系统或 DOSBox 下运行。
 
 下载后解压即可使用，不需要另外安装 Python，也不需要下载或运行项目源码。
 
-注：如果下载后遇到`rix2rol_windowed.exe`文件报错或在终端中不能使用`rix2rol.exe`，请使用管理员权限运行`rix2rol_windowed.exe`，或使用管理员权限的命令行或终端运行`rix2rol.exe`。
+注：如果下载后遇到`rix2rol_windowed.exe`文件报错，请使用管理员权限运行`rix2rol_windowed.exe`。
 
 ## 功能简介
 
