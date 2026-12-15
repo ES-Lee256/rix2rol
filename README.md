@@ -1,19 +1,17 @@
 # RIX → ROL 转换器
-Converts SOFTSTAR RIX to AdLib ROL and INS, which is the matching instrument file for ROL.
+Converts SOFTSTAR RIX to AdLib ROL and BNK (or INS), which is the matching instrument file for ROL.
 
-请先从本仓库的 **Releases** 页面下载发行版。发行版包含两个 Windows 程序和一个 DOS 程序：
+请先从本仓库的 **Releases** 页面下载发行版。发行版最新稳定版只支持DOS，请下载后于DOS环境(如DOSBox)中运行此程序。
 
-- **`rix2rol_windowed.exe`**：图形界面版本，适合直接选择文件并转换。
-- **`rix2rol.exe`**：命令行版本，适合批量处理或在终端中使用。
-- **`rixrol.exe`**： DOS 命令行版本，亦适合批量处理或在终端中使用。可在 DOS 系统或 DOSBox 下运行。
+- **`rixrol.exe`**： DOS 命令行版本。可在 DOS 系统或 DOSBox 下运行。建议使用v1.1稳定版本，v1.0版不支持导出bnk。
 
-下载后解压即可使用，不需要另外安装 Python，也不需要下载或运行项目源码。
+下载即可使用。
 
-注：如果下载后遇到`rix2rol_windowed.exe`文件报错，请使用管理员权限运行`rix2rol_windowed.exe`。
+v1.0版本的README参阅[此处](./READMEv1.0.md)。
 
 ## 功能简介
 
-本工具将大宇资讯的 `.RIX` 音乐文件转换为 AdLib Visual Composer 可读取的 `.ROL` 工程，并从 RIX 内嵌乐器库中导出对应的 `.INS` 音色文件。
+本工具将大宇资讯的 `.RIX` 音乐文件转换为 AdLib Visual Composer 可读取的 `.ROL` 工程，并从 RIX 内嵌乐器库中导出对应的 `.INS` 音色文件，默认合并为 `.BNK` 。
 
 - 还原音符、音色切换、音量和音高事件。
 - 输出包含 45 条轨道结构的 ROL 工程及其 INS 音色文件。
@@ -22,32 +20,53 @@ Converts SOFTSTAR RIX to AdLib ROL and INS, which is the matching instrument fil
 
 有关 RIX、ROL、INS 文件结构和转换规则的详细分析，请参阅[格式分析报告](./ROL_RIX_分析报告.md)。
 
-## Windows 图形界面版
+## 命令行
 
-双击 `rix2rol_windowed.exe` 启动。
-
-1. 在“输入 RIX”一栏选择要转换的 `.RIX` 文件。
-2. 选择输出位置：
-   - **选择外部目录**：在输入框填写目录，或点击“浏览”选择目录。
-   - **在根目录下保存**：直接保存到 RIX 文件所在目录。
-   - **在根目录下的文件夹保存**：在输入框填写文件夹名称；文件夹不存在时会自动创建。
-   - 外部目录或子文件夹留空时，自动在 RIX 文件旁创建 `<文件名>_ROL` 文件夹。
-3. 如需使用原版默认转换设置，勾选“按照默认参数转换”。勾选后下方参数会停用，转换时忽略其中填写的内容。
-4. 点击“开始转换”。完成后可查看运行信息，或点击“打开输出目录”。
-5. 如需保存本次控制台输出，在开始转换前勾选“导出日志为 TXT”。日志会保存到输出目录，文件名为 `<文件名>_conversion_log.txt`。
-
-## 命令行版
-
-在终端中运行 `rix2rol.exe`，将输入文件路径作为参数：
+在DOS中运行 `rix2rol.exe`，将输入文件路径作为参数：
 
 ```text
-rix2rol.exe 曲子.RIX
+rixrol.exe 曲子.RIX
 ```
 
 默认会在输入文件旁生成 `<文件名>_ROL` 文件夹。也可以指定输出目录：
 
 ```text
-rix2rol.exe 曲子.RIX -o 输出目录
+rixrol.exe 曲子.RIX -o 输出目录
+```
+
+显示帮助信息：
+
+```text
+rixrol.exe -h
+```
+或
+
+```text
+rixrol.exe --help
+```
+
+进入交互式操作：
+
+```text
+rixrol.exe -intop
+```
+
+交互式操作的详情如下：
+```test
+Input .RIX Filename:(这里可直接免去文件扩展名输入,也可以带文件扩展名输入，也可输入文件完整路径名称)
+The defalt config(Y/N):(Y可以直接进入转换流程而不再由用户输入参数,因为这是相当于命令行当中的rixrol xxx.rix，选N继续看下面)
+Output Bank/Instrument Type(B=.BNK,I=.INS):
+Output directory name:(可空，相当于直接放到根目录)
+Console output to file(Y/N):(这一条就是打印日志输出到txt选项)
+Else commands(use commands in help information)
+-- max-ticks N      Max timeline ticks (default: 7500)
+-- tick-ms MS       Force milliseconds per tick
+-- bpm BPM          Specify BPM
+-- tick-beat N      Specify ticks per beat
+-- beat-measure N   Beats per measure (default: 4)
+-- scale-x N        ROL editor X scale (default: 56)
+-- scale-y N        ROL editor Y scale (default: 48)
+Input here:(可以空置，输入其中任何一个参数都必须依照给定的格式)
 ```
 
 常用参数：
@@ -62,17 +81,21 @@ rix2rol.exe 曲子.RIX -o 输出目录
 | `--beat-measure N` | `4` | 每小节拍数 |
 | `--scale-x N` | `56` | ROL 编辑器横向缩放 |
 | `--scale-y N` | `48` | ROL 编辑器纵向缩放 |
+| `-ins` | 无需额外加值 | 输出.ins文件而非.bnk文件 |
+| `-notxt` | 无需额外加值 | 不输出.txt格式的日志文件 |
+| `-intop` | 无需额外加值 | 进入交互式操作 |
+| `-h`, `--help` | 无需额外加值 | 显示帮助信息 |
 
 例如，指定 BPM 和每拍 tick 数：
 
 ```text
-rix2rol.exe 曲子.RIX --bpm 120 --tick-beat 4
+rixrol.exe 曲子.RIX --bpm 120 --tick-beat 4
 ```
 
 想要更长的精确时间轴，可将上限提高至 ROL tick 字段允许的范围：
 
 ```text
-rix2rol.exe 曲子.RIX --max-ticks 60000
+rixrol.exe 曲子.RIX --max-ticks 60000
 ```
 
 提高上限可能生成超出 AdLib Visual Composer 常见可用范围的工程；如优先考虑 Composer 兼容性，请保留默认的 `7500`。
@@ -82,10 +105,10 @@ rix2rol.exe 曲子.RIX --max-ticks 60000
 转换后会生成：
 
 - `<文件名>.ROL`：音乐工程文件，可在 AdLib Visual Composer 中打开。
-- 一个或多个 `.INS` 文件：从 RIX 内嵌乐器记录导出的音色文件。
-- 可选的 `<文件名>_conversion_log.txt`：图形界面选择导出日志时生成。
+- 一个 `<文件名>.BNK` 或多个 `ins<num>.INS` 文件：从 RIX 内嵌乐器记录导出的音色文件。
+- `<文件名>.txt`：导出日志默认生成。
 
-在 Composer 中打开 ROL 时，如提示找不到乐器，可将生成的 INS 文件放在 Composer 能查找的音色目录，或通过 Bank File 加载包含这些音色的音色库。
+在 Composer 中打开 ROL 时，请将生成的 BNK 使用 Composer 的 Instrument bank file 选择此 `.BNK` 文件导入。或者把导出的 `.INS` 文件通过 OPL3 bank editor 这样的工具合并成一个 `.BNK` 文件，再导入 Composer。
 
 ## 转换说明与限制
 
